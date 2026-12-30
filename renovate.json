@@ -1,0 +1,20 @@
+{
+  "extends": [
+    "local>artur-rios/yggdrasil//renovate/default"
+  ],
+  "baseBranchPatterns": [
+    "main"
+  ],
+  "packageRules": [
+    {
+      "description": "typescript-eslint (through eslint-config-next) supports only TypeScript >=4.8.4 <6.1.0 (8.79.0, the latest, still says so), and with TypeScript 7 `eslint .` crashes while loading its parser, as personal-page found (its #26). Hold TypeScript at that range; raise or remove this rule when a typescript-eslint release supports the newer TypeScript.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<6.1.0"
+    }
+  ]
+}
