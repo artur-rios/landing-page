@@ -10,8 +10,11 @@ cd "$(dirname "$0")/.."
 
 export NEXT_TELEMETRY_DISABLED=1
 
-# pnpm-lock.yaml is lockfile version 6.0: pnpm 8 reads it as it is.
-pnpm() { npx --yes "pnpm@8.15.9" "$@"; }
+# pnpm, at the version that wrote pnpm-lock.yaml (lockfile version 9.0; pnpm 8, which read the old 6.0 lock,
+# refuses it). The repository pins none (no packageManager field), so the pin is here, and Renovate follows it.
+# renovate: datasource=npm depName=pnpm
+PNPM_VERSION=12.31.0
+pnpm() { npx --yes "pnpm@$PNPM_VERSION" "$@"; }
 
 # The store outside the checkout: on a mounted checkout pnpm would otherwise put it at the mount's root.
 pnpm install --frozen-lockfile --store-dir "${TMPDIR:-/tmp}/pnpm-store"
